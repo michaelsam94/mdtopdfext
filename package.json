@@ -1,0 +1,86 @@
+{
+  "name": "mdtopdfext",
+  "displayName": "MdToPdf",
+  "description": "Convert Markdown files to PDF from VS Code",
+  "version": "0.0.1",
+  "license": "MIT",
+  "publisher": "michaelsam94",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/michaelsam94/mdtopdfext.git"
+  },
+  "homepage": "https://github.com/michaelsam94/mdtopdfext",
+  "bugs": {
+    "url": "https://github.com/michaelsam94/mdtopdfext/issues"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdtopdfext.convertMarkdownToPdf",
+        "title": "Markdown to PDF: Convert File"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mdtopdfext.convertMarkdownToPdf",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown to PDF",
+      "properties": {
+        "mdtopdfext.outputFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Output folder for PDF files. Leave empty to save next to the source Markdown. Relative paths are resolved from the first workspace folder."
+        },
+        "mdtopdfext.overwriteExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Overwrite existing .pdf files with the same name."
+        },
+        "mdtopdfext.openAfterConvert": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the generated PDF file after conversion."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "pretest": "npm run compile && npm run lint",
+    "test": "@vscode/test-electron"
+  },
+  "dependencies": {
+    "md-to-pdf": "^5.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/marked": "^5.0.2",
+    "@types/node": "^20.14.2",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.5.0",
+    "typescript": "^5.5.2"
+  }
+}
