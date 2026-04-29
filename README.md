@@ -20,6 +20,7 @@ Convert Markdown files to PDF inside VS Code.
   - Absolute: used directly
 - `mdtopdfext.overwriteExisting`: Overwrite existing `.pdf` file if present.
 - `mdtopdfext.openAfterConvert`: Open generated PDF file after conversion.
+- `mdtopdfext.chromeExecutablePath`: Optional path to Chrome/Chromium executable used by the converter.
 
 ## Scripts
 

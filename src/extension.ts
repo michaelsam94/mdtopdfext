@@ -17,6 +17,7 @@ export function activate(context: vscode.ExtensionContext) {
       const configuredOutputFolder = config.get<string>("outputFolder", "");
       const overwriteExisting = config.get<boolean>("overwriteExisting", false);
       const openAfterConvert = config.get<boolean>("openAfterConvert", true);
+      const configuredChromePath = config.get<string>("chromeExecutablePath", "");
 
       const sourceDir = path.dirname(sourcePath);
       const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
@@ -43,7 +44,12 @@ export function activate(context: vscode.ExtensionContext) {
         const result = await mdToPdf(
           { path: sourcePath },
           {
-            dest: outputPath
+            dest: outputPath,
+            launch_options: {
+              executablePath: await resolveChromeExecutablePath(
+                configuredChromePath
+              )
+            }
           }
         );
 
@@ -61,7 +67,9 @@ export function activate(context: vscode.ExtensionContext) {
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        vscode.window.showErrorMessage(`Markdown conversion failed: ${message}`);
+        vscode.window.showErrorMessage(
+          `Markdown conversion failed: ${message}. Configure mdtopdfext.chromeExecutablePath or install Chrome/Chromium.`
+        );
       }
     }
   );
@@ -119,6 +127,30 @@ async function fileExists(filePath: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+async function resolveChromeExecutablePath(
+  configuredPath: string
+): Promise<string | undefined> {
+  const trimmed = configuredPath.trim();
+  if (trimmed && (await fileExists(trimmed))) {
+    return trimmed;
+  }
+
+  const candidates = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    process.env.PUPPETEER_EXECUTABLE_PATH ?? ""
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (await fileExists(candidate)) {
+      return candidate;
+    }
+  }
+
+  return undefined;
 }
 
 export function deactivate() {}

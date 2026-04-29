@@ -2,7 +2,7 @@
   "name": "mdtopdfext",
   "displayName": "MdToPdf",
   "description": "Convert Markdown files to PDF from VS Code",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "publisher": "michaelsam94",
   "icon": "icon.png",
@@ -57,6 +57,11 @@
           "type": "boolean",
           "default": true,
           "description": "Open the generated PDF file after conversion."
+        },
+        "mdtopdfext.chromeExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to Chrome/Chromium executable used for PDF rendering. Leave empty for auto-detection."
         }
       }
     }
